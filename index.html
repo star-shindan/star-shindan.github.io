@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>スタータイプ診断｜あなたの星を見つけます｜MY BUDDY</title>
+<meta name="description" content="50の質問に答えると、あなたがいちばん輝く「星」がわかります。全人類スター計画🌟">
+<meta name="theme-color" content="#06050D">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="icon" href="img/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="スター診断">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://star-shindan.github.io/">
+<meta property="og:title" content="スタータイプ診断｜あなたの星を見つけます">
+<meta property="og:description" content="50の質問で、あなたがいちばん輝く「星」がわかります。">
+<meta property="og:image" content="https://star-shindan.github.io/img/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--night:#06050D;--ink:#FFF8EE;--soft:#D4CDE6;--gold:#FFD27A;--coral:#FF8F6B;--sky:#7EC8FF;--pink:#FFB3C7;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.16);--paper:#FFF3DC;--paperink:#2B2140}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{font-family:"Zen Maru Gothic",system-ui,sans-serif;font-weight:500;color:var(--ink);line-height:1.9;letter-spacing:.03em;background:var(--night)}
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+ background:radial-gradient(420px 320px at 88% 6%,rgba(255,143,107,.20),transparent 70%),radial-gradient(520px 380px at 6% 38%,rgba(126,200,255,.14),transparent 70%),radial-gradient(460px 380px at 75% 78%,rgba(255,179,199,.13),transparent 70%),radial-gradient(380px 300px at 20% 95%,rgba(255,210,122,.12),transparent 70%)}
+#sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#sky i{position:absolute;border-radius:50%;animation:tw 3.4s infinite ease-in-out}
+#sky b{position:absolute;border-radius:50%;opacity:.55;animation:fl 14s infinite ease-in-out}
+#sky u{position:absolute;text-decoration:none;font-style:normal;line-height:1;animation:tw 4s infinite ease-in-out}
+@keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+main{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:18px 20px 40px}
+.hide{display:none!important}
+.brand{text-align:center;font-family:"Cormorant Garamond",serif;letter-spacing:.35em;font-size:13px;color:var(--gold);padding-top:6px}
+.train{display:block;width:100%;max-width:400px;margin:10px auto 0;border-radius:14px;box-shadow:0 0 40px rgba(255,143,107,.25)}
+.rail-label{margin-top:10px!important}
+.rail-label{text-align:center;font-family:"Cormorant Garamond",serif;letter-spacing:.32em;font-size:12px;color:var(--pink);margin-top:-4px}
+h1{font-size:31px;font-weight:900;text-align:center;line-height:1.4;margin-top:8px;text-shadow:0 0 18px rgba(255,210,122,.5)}
+.sub{text-align:center;color:var(--gold);font-weight:700;margin-top:2px}
+.lead{text-align:center;color:var(--soft);font-size:14.5px;margin-top:16px}
+.btn{display:block;width:100%;border:0;border-radius:999px;padding:17px 20px;font-family:inherit;font-size:16.5px;font-weight:900;letter-spacing:.1em;cursor:pointer;text-align:center;text-decoration:none;color:#2B2140;background:linear-gradient(90deg,#FFD27A,#FF8F6B 55%,#FFB3C7);box-shadow:0 0 26px rgba(255,143,107,.45);margin-top:26px}
+.btn:active{transform:scale(.98)}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);box-shadow:none;margin-top:14px;font-size:14.5px}
+.meta{text-align:center;font-size:12.5px;color:var(--soft);margin-top:10px}
+.stations{margin-top:34px;position:relative;padding-left:26px}
+.stations:before{content:"";position:absolute;left:9px;top:20px;bottom:20px;border-left:3px dotted rgba(255,210,122,.55)}
+.sttl{font-family:"Cormorant Garamond",serif;letter-spacing:.3em;font-size:12px;color:var(--gold);margin:0 0 10px -26px;text-align:center}
+.tcard{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;text-align:left;color:var(--ink);font-family:inherit;cursor:pointer;width:100%;margin-top:12px;position:relative}
+.tcard:before{content:"";position:absolute;left:-23px;top:50%;width:11px;height:11px;margin-top:-6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+.tcard .em{width:58px;height:58px;flex:none}
+.tcard .em img{transform:scale(1.55)}
+.tcard small{display:block;font-size:11.5px;color:var(--soft);line-height:1.5}
+.tcard b{font-size:15.5px;font-weight:900}
+.em{border-radius:50%;display:grid;place-items:center;position:relative;overflow:hidden}
+.em img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.em svg{width:62%;height:62%}
+/* quiz */
+.qtop{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-top:14px}
+.track{position:relative;height:30px;margin:6px 0 22px}
+.track:before{content:"";position:absolute;left:0;right:0;top:19px;height:8px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 3px,transparent 3px 11px);border-top:2px solid rgba(255,255,255,.35);border-bottom:2px solid rgba(255,255,255,.35)}
+.track i{position:absolute;left:0;top:19px;height:8px;width:0;background:linear-gradient(90deg,rgba(255,210,122,.0),rgba(255,210,122,.75));transition:width .3s}
+.track span{position:absolute;top:-6px;left:0;line-height:0;transform:translateX(-50%) scaleX(-1);transition:left .3s;filter:drop-shadow(0 0 6px rgba(255,210,122,.7))}
+.qtext{font-size:19px;font-weight:700;line-height:1.75;min-height:5.4em;display:flex;align-items:center}
+.choices{display:grid;gap:10px;margin-top:14px}
+.choice{width:100%;border:1.5px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font-family:inherit;font-size:16px;font-weight:700;padding:15px 18px;text-align:left;cursor:pointer;display:flex;align-items:center;gap:12px}
+.choice .dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--gold);flex:none}
+.choice:active,.choice.on{background:rgba(255,210,122,.16);border-color:var(--gold)}
+.back{background:none;border:0;color:var(--soft);font-family:inherit;font-size:13.5px;margin-top:18px;cursor:pointer;text-decoration:underline}
+/* result：銀河ゆきの切符 */
+.eyebrow{text-align:center;font-family:"Cormorant Garamond",serif;letter-spacing:.3em;font-size:13px;color:var(--gold);margin-top:10px}
+.hero{background:var(--paper);color:var(--paperink);border-radius:16px;padding:22px 22px 24px;text-align:center;margin-top:12px;position:relative;box-shadow:0 0 44px rgba(255,143,107,.30)}
+.hero:before,.hero:after{content:"";position:absolute;top:96px;width:26px;height:26px;border-radius:50%;background:var(--night)}
+.hero:before{left:-13px}.hero:after{right:-13px}
+.ticket-top{display:flex;justify-content:space-between;font-size:11.5px;letter-spacing:.12em;color:#8A6F5A;border-bottom:2px dashed #E2C9A6;padding-bottom:12px;margin-bottom:18px;font-weight:700}
+.ticket-top b{color:#D2563A}
+.hero .em{width:230px;height:230px;margin:0 auto 12px;border-radius:12px;background:none!important;box-shadow:none!important}
+.hero .em img{border-radius:12px}
+.hero .catch{font-size:14.5px;color:#D2563A;font-weight:700}
+.hero .name{font-size:27px;font-weight:900;line-height:1.4}
+.subtype{margin-top:16px;padding:13px 15px;border-radius:12px;border:1.5px dashed #E2C9A6;font-size:13.5px;text-align:left;color:#5A4B66;background:rgba(255,255,255,.5)}
+.subtype b{color:#2B2140}
+.rsec{margin-top:30px}
+.rh{font-weight:900;font-size:17.5px;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.rh:before{content:"✦";color:var(--gold)}
+.body{white-space:pre-line;font-size:15px;color:#EFEAF8}
+.lock{margin-top:34px;background:linear-gradient(160deg,rgba(255,143,107,.16),rgba(126,200,255,.10));border:1px solid rgba(255,210,122,.45);border-radius:22px;padding:24px 20px;text-align:center}
+.lock .rail-label{margin:0 0 6px}
+.lock h3{font-size:18px;font-weight:900;line-height:1.6}
+.lock ul{list-style:none;text-align:left;margin:14px auto 0;display:inline-block;font-size:14.5px}
+.lock li:before{content:"🔒 "}
+.share{display:flex;gap:10px;margin-top:14px}
+.share a{flex:1;text-align:center;font-size:13.5px;font-weight:700;color:var(--ink);text-decoration:none;border:1.5px solid var(--line);border-radius:999px;padding:11px 8px}
+.note{font-size:12px;color:var(--soft);margin-top:30px;line-height:1.8}
+footer{position:relative;z-index:1;text-align:center;font-family:"Cormorant Garamond",serif;letter-spacing:.35em;font-size:12px;color:var(--soft);padding:18px 0 30px}
+</style></head>
+<body>
+<div id="sky"></div>
+<main>
+<p class="brand">MY BUDDY</p>
+
+<section id="top">
+  <img class="train" src="img/train.jpg" alt="銀河をはしる汽車">
+  <p class="rail-label">GALAXY RAILWAY</p>
+  <h1>スタータイプ診断</h1>
+  <p class="sub">あなたの星を見つけます ✦</p>
+  <p class="lead">銀河をめぐる列車に乗って、<br>あなたがいちばん輝く「星」を<br>探しにいきませんか。<br>人はみな、それぞれの光を持って生まれてきます。</p>
+  <button class="btn" onclick="start()">切符を受け取って出発する</button>
+  <p class="meta">全50問・約5分・無料</p>
+  <div class="stations" id="cards"><p class="sttl">5 STARS ─ 5つの星の駅</p></div>
+</section>
+
+<section id="quiz" class="hide">
+  <div class="qtop"><span id="qNo"></span><span>心に浮かんだままに ✦</span></div>
+  <div class="track"><i id="bar"></i><span id="loco"><svg viewBox="0 0 44 30" width="40" height="27"><rect x="14" y="6" width="22" height="16" rx="3" fill="#2B2140" stroke="#FFD27A" stroke-width="1.5"/><rect x="4" y="11" width="14" height="11" rx="3" fill="#2B2140" stroke="#FFD27A" stroke-width="1.5"/><rect x="7" y="4" width="5" height="8" rx="1" fill="#2B2140" stroke="#FFD27A" stroke-width="1.5"/><rect x="24" y="9" width="8" height="6" rx="1.5" fill="#FFD27A"/><circle cx="2.5" cy="16" r="2.5" fill="#fff"/><circle cx="12" cy="25" r="3.5" fill="#FF8F6B"/><circle cx="29" cy="25" r="3.5" fill="#FF8F6B"/><circle cx="9" cy="1.5" r="1.5" fill="#FFB3C7"/></svg></span></div>
+  <p class="qtext" id="qText"></p>
+  <div class="choices" id="choices"></div>
+  <button class="back" id="backBtn" onclick="back()">← ひとつ前の駅へもどる</button>
+</section>
+
+<section id="result" class="hide">
+  <p class="eyebrow" id="rEye">YOUR STAR</p>
+  <div class="hero">
+    <div class="ticket-top"><span>銀河鉄道 ✦ <b>STAR TICKET</b></span><span id="rDest">あなたの星ゆき</span></div>
+    <div class="em" id="rEm"></div>
+    <p class="catch" id="rCatch"></p>
+    <p class="name" id="rName"></p>
+    <div class="subtype hide" id="rSub"></div>
+  </div>
+  <div class="rsec"><p class="rh">あなたの輝き方</p><p class="body" id="rEssence"></p></div>
+  <div class="rsec"><p class="rh">魅力が光る瞬間</p><p class="body" id="rShine"></p></div>
+  <div class="rsec"><p class="rh">輝きがくもるとき</p><p class="body" id="rCloud"></p></div>
+  <div class="rsec"><p class="rh">あなたを輝かせる相棒</p><p class="body" id="rPartner"></p></div>
+
+  <div class="lock">
+    <p class="rail-label">NEXT STATION</p>
+    <h3>次の駅は、<br>あなたの星の完全版 ✦</h3>
+    <ul><li>魅力をもっと輝かせる磨き方</li><li>あなたの星に合う働き方</li><li>夢をカタチにする、次の一歩</li></ul>
+    <a class="btn" href="https://lin.ee/wBcp4M9" target="_blank" rel="noopener">公式LINEで受け取る（無料）</a>
+  </div>
+
+  <div id="shareBox">
+    <div class="share"><a id="shThreads" target="_blank" rel="noopener">Threadsでシェア</a><a id="shX" target="_blank" rel="noopener">Xでシェア</a></div>
+  </div>
+  <button class="btn btn-ghost" id="retry" onclick="location.href=location.pathname">もう一度診断する</button>
+  <p class="note">※タイプはあくまできっかけ。同じ星でも、育った環境やそのときの状況で、輝き方は人それぞれです。</p>
+</section>
+</main>
+<footer>MY BUDDY</footer>
+
+<script>
+// 5つの星（並びは輪の順番：となり同士が近いタイプ、向かい合うタイプは正反対）
+const ORDER = ["charisma","happy","angel","leader","meister"];
+const T = {
+ charisma:{catch:"自分の世界観で魅了する",name:"カリスマの星",color:["#F6D98B","#F29BB0"],emoji:"👑",
+  essence:"あなたの中には、あなただけが知っている景色があります。\n美しいと思うもの、ゆずれないもの、こうありたいと願う姿。\nそれを誰に頼まれるでもなく形にしようとするとき、あなたは強く光ります。\n人はその光を見上げて、理由もわからないまま惹かれていく。\n特別であることを、どうか恥ずかしがらないで。\nそれは、あなたが生まれ持った役目です。",
+  shine:"自分の感性を、ためらわずに差し出せたとき。\n「あなたでなければ」と、名前で呼ばれたとき。\n目立つことへの遠慮をひとつ手放すたびに、あなたの星は少しずつ明るさを増していきます。",
+  cloud:"誰かの評価を、心の物差しにしはじめたとき。\n嫌われないように控えめにふるまったり、納得していない意見にうなずいたりするうちに、あなたの色は少しずつ薄れていきます。\nあなたの光は、拍手の多さでは測れないものです。",
+  partner:"細かな指示をくれる人より、あなたの描く景色を信じて、まっすぐ認めてくれる人。\nそして、思い描いたものを地上へ下ろしてくれる「エンジェルの星」や「リーダーシップの星」の人。\nそういう人がそばにいると、あなたが見ている景色は、ちゃんと現実になっていきます。"},
+ happy:{catch:"ワクワクを生み出す",name:"ハッピーメイカーの星",color:["#FFE27A","#FFA96B"],emoji:"🎈",
+  essence:"あなたの中では、まだ誰も見たことのない「おもしろい」が、いつも生まれかけています。\n気分のままに歩いて、心が動いたほうへ寄り道をする。\nそうして拾い集めたものから、あなたは新しい何かをつくり出します。\nあなたが笑うと、その場の空気がふっとほどける。\n自由であることは、気まぐれではありません。\nそれが、あなたの光り方です。",
+  shine:"誰の正解にも合わせず、自分の感覚で表現できたとき。\n旅先の景色や、ふと耳にした音楽に、心がふるえたとき。\n「それ、おもしろいね」と誰かが笑ったとき、あなたの星は楽しそうにまたたきます。",
+  cloud:"疲れがたまっているとき。予定やルールで、毎日がすき間なく埋まってしまったとき。\n感性は、余白のないところでは息ができません。\nよく眠ること、おいしいものを食べること、ひとりでぼんやりする時間。\nそれはぜいたくではなく、あなたの光を守るための大切な習慣です。",
+  partner:"正しさを押しつけず、あなたの感性をおもしろがってくれる人。\nそして、ひらめきを最後まで形にしてくれる「エンジェルの星」や「リーダーシップの星」の人。\nそういう人と並んで歩くと、あなたの「おもしろい」は、ちゃんと世界に届いていきます。"},
+ angel:{catch:"大切な人を輝かせる",name:"エンジェルの星",color:["#D9C2FF","#F7B6D2"],emoji:"🪽",
+  essence:"あなたは、誰かと心が通いあったとき、美しく輝く人。\n相手が言葉にしなかった気持ちに気づき、そっと手を差し出すことができます。\n自分が舞台の真ん中に立つより、大切な人を照らす側にまわるほうが、あなたは自然でいられる。\nそのやさしさに引き寄せられるように、あなたのまわりには、いいご縁が静かに集まっていきます。",
+  shine:"大切な人から「あなたがいてくれてよかった」と言われたとき。\n好きな人と好きな人をつないで、ふたりが笑いあったとき。\n信頼できる人たちと心地よい場所にいるとき、あなたの星はあたたかく灯ります。",
+  cloud:"誰にでも同じように優しくしなければと、自分をすり減らしてしまったとき。\nひとりで何かを極めようとしたり、前に出なければと無理をしたりすると、あなたの光は届きにくくなります。\nすべての人に好かれなくていい。\n心から大切に思える人に、あなたの時間を使ってください。",
+  partner:"あなたが心から好きだと思えて、あなたを深く信頼してくれる人。\nそして、進む方向を示してくれる「カリスマの星」や「ハッピーメイカーの星」の人。\nその人の夢を支えるとき、あなたの力は、誰よりも大きなものになります。"},
+ leader:{catch:"みんなの夢をカタチにする",name:"リーダーシップの星",color:["#9EE6C7","#7FC8F8"],emoji:"🏆",
+  essence:"あなたは、誰かの「こうなったらいいのに」を、本当にしてしまう人。\nいま何が求められているのかを感じとり、人を動かし、大きなことをやりとげる力があります。\nすでにある良いものを受け取って、さらに良くしていくのも、あなたの得意なこと。\n志が大きいほど、あなたの炎は高く燃えあがります。",
+  shine:"仲間とひとつの目標にたどり着き、同じ景色を見られたとき。\n尊敬する人から、まっすぐに認められたとき。\n積み重ねてきたことが目に見える形で報われる場所で、あなたの星は力強く光ります。",
+  cloud:"目指す姿や、尊敬できる人を見失ったとき。\n「誰もやっていないことをしなければ」と、ゼロから生み出すことにこだわりすぎると、あなたは少し苦しくなります。\nお手本を見つけて、それを越えていくこと。\nそれが、あなたらしい進み方です。",
+  partner:"自分の信じる正しさを持ち、確かな実績を積み重ねてきた人や場所。\nそして、新しい種を生み出す「カリスマの星」や「ハッピーメイカーの星」の人。\nその種を大きく育てて世の中へ届けるとき、あなたは本来の力を発揮します。"},
+ meister:{catch:"好きを極めて道をひらく",name:"マイスターの星",color:["#8FD3FF","#B6A8FF"],emoji:"📘",
+  essence:"あなたは、ひとつのことを深く、深く掘り下げていける人。\n目指す場所を決めたら、そこから逆にたどって、一歩ずつ確かに積み上げていきます。\n集めた知識を自分の言葉で整理して伝えられるのも、あなたの強み。\nあなたの説明を聞いた人は、霧が晴れたような顔をします。",
+  shine:"昨日できなかったことが、今日できるようになったとき。\n自分で決めた目標に、自分のやり方でたどり着いたとき。\n誰にもじゃまされずに没頭している時間に、あなたの星は澄んだ光を放ちます。",
+  cloud:"まわりに合わせようとして、広く浅く手を広げてしまったとき。\n準備をとばして「とりあえず動こう」と急かされるのも、あなたには合いません。\n納得できるまで考えることは、遅さではなく、あなたの誠実さです。",
+  partner:"その道を深く知り、学びを順を追って手渡してくれる人。\n必要以上に心の中へ踏みこまず、ほどよい距離を保ってくれる人。\nそして、あなたが深めたものを、外の世界へ差し出す場をくれる人。\nそういう人のそばで、あなたの知識は、誰かを照らす光になります。"}
+};
+// 50問：スプシ「new魅力タイプ診断チェックシート」と同じ文・同じ点数（答え 1〜4 → 点数）
+const QS = [
+ ["charisma","自分の「こうしたい」というアイデアや意見がどんどん出てくる",[1,3,6,9]],
+ ["charisma","プライドが高く、負けず嫌いである",[0,2,5,9]],
+ ["charisma","自分のわがままが原因で、人とトラブルになったことがある",[1,5,8,12]],
+ ["charisma","人から嫉妬されたり、嫌われたりすることが多い",[1,4,7,11]],
+ ["charisma","人から自分だけ特別扱いを受けることが多い",[1,3,6,10]],
+ ["charisma","目立ちたがり屋の人を見るとザワザワする",[1,3,6,10]],
+ ["charisma","芸能人やアイドルなど、人前に出る仕事に憧れがある、もしくは就いている",[1,3,6,10]],
+ ["charisma","顔やスタイルなどの外見を褒められることが、他の人と比べて多い",[0,2,5,9]],
+ ["charisma","自分の中に、独自の美意識や世界観がある",[0,2,5,9]],
+ ["charisma","よく自撮りをする",[1,5,8,12]],
+ ["happy","つい面白いことを言いたくなってしまう",[1,3,6,10]],
+ ["happy","予定をキッチリ立てるよりも、その時の気分でやることを決めたい",[0,2,5,9]],
+ ["happy","責任がある仕事や、出世にはあまり興味がない",[1,3,6,9]],
+ ["happy","旅行の計画などは自分で決めるより人が決めてくれたほうが楽だ",[1,3,6,10]],
+ ["happy","自分の意思で、何かしらの創作活動をしていたことがある",[1,3,6,10]],
+ ["happy","真面目に働いていない人を見るとザワザワする",[1,3,6,10]],
+ ["happy","アーティストやデザイナーなど、センスを活かす仕事に憧れる、もしくは就いている",[1,3,6,10]],
+ ["happy","独特だとか変わっていると言われることが、他の人と比べて多い",[0,2,4,8]],
+ ["happy","人に怒られることが何よりも苦手で、怒っている人を見るのもイヤ",[0,2,4,8]],
+ ["happy","活字よりも映像や音楽が好きだ",[1,4,7,11]],
+ ["angel","自分は人に影響されやすいと感じる",[0,2,4,8]],
+ ["angel","作り込まれた世界観があるものに惹かれる",[1,3,5,9]],
+ ["angel","サービス精神が旺盛である",[1,3,5,9]],
+ ["angel","自分が好きになった人には大体好かれる",[1,3,5,9]],
+ ["angel","狭く深い関係性の人だけと時間を過ごしたい",[0,2,4,8]],
+ ["angel","人の輪を乱すような人を見るとザワザワする",[1,3,5,9]],
+ ["angel","セレブ婚やパートナーシップに憧れがある、もしくはしている",[1,2,4,8]],
+ ["angel","センスを褒められることが、他の人と比べて多い",[1,3,5,9]],
+ ["angel","自分の意見を押し通すよりも人に合わせることが多い",[1,3,5,9]],
+ ["angel","リーダーシップを取ることや目立つことには興味がない",[1,4,7,11]],
+ ["leader","尊敬する人の中に、歴史上の人物や起業家など「世界を変えた」人がいる",[1,4,7,11]],
+ ["leader","人生とは何かを成し遂げるものだと思っている",[1,3,6,10]],
+ ["leader","学級委員や生徒会や部長などのリーダー格に自ら名乗り出たことがある",[1,4,7,11]],
+ ["leader","人に正論をぶつけてトラブルになることがある",[1,3,6,10]],
+ ["leader","上下関係や役割がはっきりしている人間関係の中にいると落ち着く",[1,3,6,10]],
+ ["leader","自己肯定感が低い人を見るとザワザワする",[1,3,6,10]],
+ ["leader","経営者や政治家、何かの代表など、名前が残る仕事に憧れがある",[1,4,7,11]],
+ ["leader","仕事っぷりを褒められることが、他の人と比べて多い",[0,2,5,9]],
+ ["leader","勝ち負けや目標があるほうが燃える",[1,3,6,10]],
+ ["leader","好きだけど人に評価されないことより、特に好きではないとしても評価されることがしたい",[1,4,7,11]],
+ ["meister","自分が興味を持ったことに対してはとことん深く調べる",[0,2,4,8]],
+ ["meister","一人で何かに没頭している時間が一番幸せだ",[1,3,6,9]],
+ ["meister","何かを選ぶときはしっかりリサーチと比較検討してから決める",[1,3,6,9]],
+ ["meister","見えない壁がある、人に一線を越えさせないと言われることがある",[1,4,7,11]],
+ ["meister","具体的な目標を立て、地道に努力して実現した経験がある",[1,3,6,9]],
+ ["meister","目標を決めるときは選択肢の中のトップを狙うことが多い",[1,3,6,9]],
+ ["meister","自分の成長を自分自身で感じるときが一番うれしい",[1,3,6,9]],
+ ["meister","知識量を褒められることが、他の人と比べて多い",[1,3,6,9]],
+ ["meister","何か思いついてもすぐに行動には移さずじっくり検討する",[1,3,6,9]],
+ ["meister","ニュースなどの他人の話には、あまり興味がない",[1,3,6,10]]
+];
+// 出す順番：5つのタイプが交互に出るようにまぜる（点数の計算はスプシと同じ）
+const SHOW = []; for (let k = 0; k < 10; k++) for (let t = 0; t < 5; t++) SHOW.push(t * 10 + k);
+const CHOICES = [["かなりそう",4],["割とそう",3],["あまりない",2],["全然ない",1]];
+let i = 0; const ans = {};
+const $ = id => document.getElementById(id);
+const show = id => ["top","quiz","result"].forEach(s => $(s).classList.toggle("hide", s !== id));
+
+function emblem(k, target){
+  const t = T[k], w = target || document.createElement("div"); w.innerHTML = "";
+  w.style.background = "radial-gradient(circle at 35% 30%," + t.color[0] + "," + t.color[1] + ")";
+  w.style.boxShadow = "0 0 26px " + t.color[1] + "99";
+  const img = new Image(); img.alt = t.name; img.src = "img/" + k + ".jpg";
+  img.onerror = () => { img.remove(); w.insertAdjacentHTML("beforeend",
+    '<svg viewBox="0 0 100 100"><path d="M50 6l11.8 27.6 29.9 2.6-22.7 19.7 6.8 29.3L50 69.6 24.2 85.2 31 55.9 8.3 36.2l29.9-2.6z" fill="#fff" opacity=".92"/></svg>'); };
+  w.appendChild(img); return w;
+}
+function setEm(el, k){ emblem(k, el); }
+
+function start(){ i = 0; show("quiz"); render(); window.scrollTo(0,0); }
+function render(){
+  const q = QS[SHOW[i]];
+  $("qNo").textContent = "Q" + (i + 1) + " / " + QS.length;
+  $("bar").style.width = (i / QS.length * 100) + "%"; $("loco").style.left = (4 + i / QS.length * 92) + "%";
+  $("qText").textContent = q[1];
+  $("choices").innerHTML = "";
+  CHOICES.forEach(([label, v]) => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "choice" + (ans[SHOW[i]] === v ? " on" : "");
+    b.innerHTML = '<span class="dot"></span>' + label; b.onclick = () => pick(v); $("choices").appendChild(b);
+  });
+  $("backBtn").style.visibility = i ? "visible" : "hidden";
+}
+function pick(v){ ans[SHOW[i]] = v; i++; if (i < QS.length) render(); else finish(); }
+function back(){ if (i > 0){ i--; render(); } }
+
+// スプシと同じ計算：タイプごとに点数を足して、いちばん高い星（同点はスプシと同じく並びが先の星）
+function scores(a){
+  const s = {}; ORDER.forEach(k => s[k] = 0);
+  QS.forEach((q, n) => { s[q[0]] += q[2][a[n] - 1]; });
+  return s;
+}
+function finish(){
+  const s = scores(ans);
+  let main = ORDER[0]; ORDER.forEach(k => { if (s[k] > s[main]) main = k; });
+  // サブタイプ：となりの2つの星のうち、点数が高い方（向かい合う星は正反対なので出さない）
+  const p = ORDER.indexOf(main), L = ORDER[(p + 4) % 5], R = ORDER[(p + 1) % 5];
+  const sub = s[R] > s[L] ? R : L;
+  showType(main, false, sub);
+}
+function showType(k, browse, sub){
+  const t = T[k];
+  setEm($("rEm"), k);
+  $("rEye").textContent = browse ? "STAR TYPE" : "YOUR STAR";
+  $("rCatch").textContent = t.catch; $("rName").textContent = t.name; $("rDest").textContent = t.name + "ゆき";
+  $("rEssence").textContent = t.essence; $("rShine").textContent = t.shine;
+  $("rCloud").textContent = t.cloud; $("rPartner").textContent = t.partner;
+  $("rSub").classList.toggle("hide", browse || !sub);
+  if (!browse && sub) $("rSub").innerHTML = "サブタイプ：<b>" + T[sub].catch + " " + T[sub].name + "</b><br>あなたの光には、この星の色もすこし溶けこんでいます。";
+  $("shareBox").classList.toggle("hide", browse);
+  $("retry").textContent = browse ? "自分の星を診断する" : "もう一度診断する";
+  const url = location.origin + location.pathname;
+  const text = "わたしは【" + t.catch + " " + t.name + "】でした🌟\n\nあなたの星を見つけます✦\n#スタータイプ診断 #全人類スター計画\n";
+  $("shThreads").href = "https://www.threads.net/intent/post?text=" + encodeURIComponent(text + url);
+  $("shX").href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(url);
+  show("result"); window.scrollTo(0,0);
+}
+// トップの5つの星
+ORDER.forEach(k => {
+  const c = document.createElement("button"); c.type = "button"; c.className = "tcard"; c.onclick = () => showType(k, true);
+  const e = emblem(k); e.className = "em"; c.appendChild(e);
+  c.insertAdjacentHTML("beforeend", "<span><small>" + T[k].catch + "</small><b>" + T[k].name + "</b></span>");
+  $("cards").appendChild(c);
+});
+// 星空（銀河鉄道の夜の色：金・オレンジ・水色・ピンク）
+const PAL = ["#FFD27A","#FF8F6B","#7EC8FF","#FFB3C7","#FFFFFF","#B9A6FF","#8FE3C8"];
+const rnd = a => a[Math.floor(Math.random() * a.length)];
+for (let n = 0; n < 90; n++){ const d = document.createElement("i"); const z = Math.random() < .15 ? 4 : Math.random() < .4 ? 3 : 2; d.style.cssText = "left:" + Math.random()*100 + "%;top:" + Math.random()*100 + "%;width:" + z + "px;height:" + z + "px;background:" + rnd(PAL) + ";animation-delay:" + Math.random()*3 + "s"; $("sky").appendChild(d); }
+for (let n = 0; n < 9; n++){ const d = document.createElement("b"); const z = 10 + Math.random()*34, c = rnd(PAL); d.style.cssText = "left:" + Math.random()*100 + "%;top:" + Math.random()*100 + "%;width:" + z + "px;height:" + z + "px;background:radial-gradient(circle at 35% 30%,#fff8," + c + " 45%," + c + "55 100%);animation-delay:" + (-Math.random()*14) + "s"; $("sky").appendChild(d); }
+for (let n = 0; n < 12; n++){ const d = document.createElement("u"); d.textContent = "★"; d.style.cssText = "left:" + Math.random()*100 + "%;top:" + Math.random()*100 + "%;font-size:" + (8 + Math.random()*10) + "px;color:" + rnd(PAL) + ";animation-delay:" + Math.random()*4 + "s"; $("sky").appendChild(d); }
+// 確かめ用：?test=1,2,3,... で答えを入れて結果を出す（50個）
+const tp = new URLSearchParams(location.search).get("test");
+if (tp){ const a = tp.split(",").map(Number); if (a.length === QS.length){ a.forEach((v, n) => ans[n] = v); window.__scores = scores(ans); finish(); } }
+</script>
+</body></html>
