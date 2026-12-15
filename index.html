@@ -16,12 +16,12 @@
 <meta property="og:image" content="https://star-shindan.github.io/img/ogp.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Zen+Maru+Gothic:wght@500;700;900&family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet">
 <style>
 :root{--night:#06050D;--ink:#FFF8EE;--soft:#D4CDE6;--gold:#FFD27A;--coral:#FF8F6B;--sky:#7EC8FF;--pink:#FFB3C7;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.16);--paper:#FFF3DC;--paperink:#2B2140}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{min-height:100%}
-body{font-family:"Zen Maru Gothic",system-ui,sans-serif;font-weight:500;color:var(--ink);line-height:1.9;letter-spacing:.03em;background:var(--night)}
+body{font-family:"Klee One","Zen Maru Gothic",system-ui,sans-serif;font-weight:400;color:var(--ink);line-height:1.9;letter-spacing:.03em;background:var(--night)}
 body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
  background:radial-gradient(420px 320px at 88% 6%,rgba(255,143,107,.20),transparent 70%),radial-gradient(520px 380px at 6% 38%,rgba(126,200,255,.14),transparent 70%),radial-gradient(460px 380px at 75% 78%,rgba(255,179,199,.13),transparent 70%),radial-gradient(380px 300px at 20% 95%,rgba(255,210,122,.12),transparent 70%)}
 #sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
@@ -93,6 +93,8 @@ h1{font-size:31px;font-weight:900;text-align:center;line-height:1.4;margin-top:8
 .share a{flex:1;text-align:center;font-size:13.5px;font-weight:700;color:var(--ink);text-decoration:none;border:1.5px solid var(--line);border-radius:999px;padding:11px 8px}
 .note{font-size:12px;color:var(--soft);margin-top:30px;line-height:1.8}
 footer{position:relative;z-index:1;text-align:center;font-family:"Cormorant Garamond",serif;letter-spacing:.35em;font-size:12px;color:var(--soft);padding:18px 0 30px}
+h1,.sub,.btn,.tcard b,.qtext,.choice,.hero .catch,.hero .name,.rh,.lock h3,.share a,.subtype b,.ticket-top{font-weight:600!important}
+h1{font-size:34px}.hero .name{font-size:30px}.rh{font-size:19px}.qtext{font-size:20px}
 </style></head>
 <body>
 <div id="sky"></div>
@@ -105,7 +107,7 @@ footer{position:relative;z-index:1;text-align:center;font-family:"Cormorant Gara
   <h1>スタータイプ診断</h1>
   <p class="sub">あなたの星を見つけます ✦</p>
   <p class="lead">銀河をめぐる列車に乗って、<br>あなたがいちばん輝く「星」を<br>探しにいきませんか。<br>人はみな、それぞれの光を持って生まれてきます。</p>
-  <button class="btn" onclick="start()">切符を受け取って出発する</button>
+  <button class="btn" onclick="start()">出発する</button>
   <p class="meta">全50問・約5分・無料</p>
   <div class="stations" id="cards"><p class="sttl">5 STARS ─ 5つの星の駅</p></div>
 </section>
