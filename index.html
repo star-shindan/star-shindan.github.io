@@ -80,6 +80,8 @@ h1{font-size:31px;font-weight:900;text-align:center;line-height:1.4;margin-top:8
 .hero .name{font-size:27px;font-weight:900;line-height:1.4}
 .subtype{margin-top:16px;padding:13px 15px;border-radius:12px;border:1.5px dashed #E2C9A6;font-size:13.5px;text-align:left;color:#5A4B66;background:rgba(255,255,255,.5)}
 .subtype b{color:#2B2140}
+.pct{font-size:15px;color:#8A6F5A;margin-top:2px;letter-spacing:.08em}
+.spct{margin-left:6px;color:#D2563A;font-weight:600}
 .rsec{margin-top:18px;background:rgba(6,5,13,.72);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:18px 18px 16px;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 .rsec:first-of-type{margin-top:26px}
 .rh{font-weight:900;font-size:17.5px;margin-bottom:8px;display:flex;align-items:center;gap:10px}
@@ -128,6 +130,7 @@ h1{font-size:34px}.hero .name{font-size:30px}.rh{font-size:19px}.qtext{font-size
     <div class="em" id="rEm"></div>
     <p class="catch" id="rCatch"></p>
     <p class="name" id="rName"></p>
+    <p class="pct hide" id="rPct"></p>
     <div class="subtype hide" id="rSub"></div>
   </div>
   <div class="rsec"><p class="rh">あなたの輝き方</p><p class="body" id="rEssence"></p></div>
@@ -280,9 +283,12 @@ function finish(){
   // サブタイプ：となりの2つの星のうち、点数が高い方（向かい合う星は正反対なので出さない）
   const p = ORDER.indexOf(main), L = ORDER[(p + 4) % 5], R = ORDER[(p + 1) % 5];
   const sub = s[R] > s[L] ? R : L;
-  showType(main, false, sub);
+  const sum = ORDER.reduce((a, k) => a + s[k], 0) || 1;
+  // スプシと同じ：round(点数 / 合計, 3) × 100
+  const pct = k => (Math.round(s[k] / sum * 1000) / 10).toFixed(1) + "%";
+  showType(main, false, sub, pct(main), pct(sub));
 }
-function showType(k, browse, sub){
+function showType(k, browse, sub, mainPct, subPct){
   const t = T[k];
   setEm($("rEm"), k);
   $("rEye").textContent = browse ? "STAR TYPE" : "YOUR STAR";
@@ -290,7 +296,8 @@ function showType(k, browse, sub){
   $("rEssence").textContent = t.essence; $("rShine").textContent = t.shine;
   $("rCloud").textContent = t.cloud; $("rPartner").textContent = t.partner;
   $("rSub").classList.toggle("hide", browse || !sub);
-  if (!browse && sub) $("rSub").innerHTML = "サブタイプ：<b>" + T[sub].catch + " " + T[sub].name + "</b><br>あなたの光には、この星の色もすこし溶けこんでいます。";
+  $("rPct").classList.toggle("hide", browse || !mainPct); if (mainPct) $("rPct").textContent = "あなたの中の " + mainPct;
+  if (!browse && sub) $("rSub").innerHTML = "サブタイプ" + (subPct ? "<span class=\"spct\">" + subPct + "</span>" : "") + "：<b>" + T[sub].catch + " " + T[sub].name + "</b><br>あなたの光には、この星の色もすこし溶けこんでいます。";
   $("shareBox").classList.toggle("hide", browse);
   $("retry").textContent = browse ? "自分の星を診断する" : "もう一度診断する";
   const url = location.origin + location.pathname;
