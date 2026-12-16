@@ -61,9 +61,9 @@ h1{font-size:31px;font-weight:900;text-align:center;line-height:1.4;margin-top:8
 .track:before{content:"";position:absolute;left:0;right:0;top:19px;height:8px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 3px,transparent 3px 11px);border-top:2px solid rgba(255,255,255,.35);border-bottom:2px solid rgba(255,255,255,.35)}
 .track i{position:absolute;left:0;top:19px;height:8px;width:0;background:linear-gradient(90deg,rgba(255,210,122,.0),rgba(255,210,122,.75));transition:width .3s}
 .track span{position:absolute;top:-6px;left:0;line-height:0;transform:translateX(-50%) scaleX(-1);transition:left .3s;filter:drop-shadow(0 0 6px rgba(255,210,122,.7))}
-.qtext{font-size:19px;font-weight:700;line-height:1.75;min-height:5.4em;display:flex;align-items:center}
+.qtext{font-size:19px;font-weight:700;line-height:1.75;min-height:6.2em;display:flex;align-items:center;background:rgba(6,5,13,.72);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:16px 18px;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 .choices{display:grid;gap:10px;margin-top:14px}
-.choice{width:100%;border:1.5px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font-family:inherit;font-size:16px;font-weight:700;padding:15px 18px;text-align:left;cursor:pointer;display:flex;align-items:center;gap:12px}
+.choice{width:100%;border:1.5px solid var(--line);border-radius:16px;background:rgba(6,5,13,.72);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);color:var(--ink);font-family:inherit;font-size:16px;font-weight:700;padding:15px 18px;text-align:left;cursor:pointer;display:flex;align-items:center;gap:12px}
 .choice .dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--gold);flex:none}
 .choice:active,.choice.on{background:rgba(255,210,122,.16);border-color:var(--gold)}
 .back{background:none;border:0;color:var(--soft);font-family:inherit;font-size:13.5px;margin-top:18px;cursor:pointer;text-decoration:underline}
@@ -80,6 +80,17 @@ h1{font-size:31px;font-weight:900;text-align:center;line-height:1.4;margin-top:8
 .hero .name{font-size:27px;font-weight:900;line-height:1.4}
 .subtype{margin-top:16px;padding:13px 15px;border-radius:12px;border:1.5px dashed #E2C9A6;font-size:13.5px;text-align:left;color:#5A4B66;background:rgba(255,255,255,.5)}
 .subtype b{color:#2B2140}
+.tags{display:flex;justify-content:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.tags span{font-size:12.5px;border:1px solid #E2C9A6;border-radius:999px;padding:2px 12px;color:#8A6F5A;background:rgba(255,255,255,.6)}
+.no{font-family:"Cormorant Garamond",serif;color:var(--gold);font-size:15px;letter-spacing:.1em;margin-right:2px}
+.rh:has(.no):before{content:none}
+.aru{list-style:none;font-size:15px;color:#EFEAF8;line-height:1.85}
+.aru li{padding-left:1.3em;position:relative;margin-top:6px}
+.aru li:before{content:"✦";position:absolute;left:0;color:var(--pink);font-size:12px;top:.25em}
+.teaser{-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
+.bridge{text-align:center;color:var(--gold);font-size:16.5px;line-height:1.9;margin:30px 0 -10px;text-shadow:0 0 14px rgba(255,210,122,.45)}
+.free{font-size:14px;color:var(--soft);margin-top:6px}.free b{color:var(--gold);font-size:17px}
+.howto{font-size:13.5px;color:var(--soft);margin-top:18px;line-height:1.8}.howto b{color:var(--ink)}
 .pct{font-size:15px;color:#8A6F5A;margin-top:2px;letter-spacing:.08em}
 .spct{margin-left:6px;color:#D2563A;font-weight:600}
 .rsec{margin-top:18px;background:rgba(6,5,13,.72);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:18px 18px 16px;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
@@ -92,6 +103,7 @@ h1{font-size:31px;font-weight:900;text-align:center;line-height:1.4;margin-top:8
 .lock h3{font-size:18px;font-weight:900;line-height:1.6}
 .lock ul{list-style:none;text-align:left;margin:14px auto 0;display:inline-block;font-size:14.5px}
 .lock li:before{content:"🔒 "}
+.lock li{margin-top:4px}
 .share{display:flex;gap:10px;margin-top:14px}
 .share a{flex:1;text-align:center;font-size:13.5px;font-weight:700;color:var(--ink);text-decoration:none;border:1.5px solid var(--line);border-radius:999px;padding:11px 8px}
 .note{font-size:12px;color:var(--soft);margin-top:30px;line-height:1.8}
@@ -131,18 +143,32 @@ h1{font-size:34px}.hero .name{font-size:30px}.rh{font-size:19px}.qtext{font-size
     <p class="catch" id="rCatch"></p>
     <p class="name" id="rName"></p>
     <p class="pct hide" id="rPct"></p>
+    <div class="tags" id="rTags"></div>
     <div class="subtype hide" id="rSub"></div>
   </div>
-  <div class="rsec"><p class="rh">あなたの輝き方</p><p class="body" id="rEssence"></p></div>
-  <div class="rsec"><p class="rh">魅力が光る瞬間</p><p class="body" id="rShine"></p></div>
-  <div class="rsec"><p class="rh">輝きがくもるとき</p><p class="body" id="rCloud"></p></div>
-  <div class="rsec"><p class="rh">あなたを輝かせる相棒</p><p class="body" id="rPartner"></p></div>
+  <div class="rsec"><p class="rh"><span class="no">01</span>あなたの輝き方</p><p class="body" id="rEssence"></p></div>
+  <div class="rsec"><p class="rh"><span class="no">02</span>こんなこと、ありませんか</p><ul class="aru" id="rAru"></ul></div>
+  <div class="rsec"><p class="rh"><span class="no">03</span>魅力が光る瞬間</p><p class="body" id="rShine"></p></div>
+  <div class="rsec"><p class="rh"><span class="no">04</span>輝きがくもるとき</p><p class="body" id="rCloud"></p></div>
+  <div class="rsec"><p class="rh"><span class="no">05</span>あなたを輝かせる相棒</p><p class="body" id="rPartner"></p></div>
+  <div class="rsec"><p class="rh"><span class="no">06</span>魅力が一気に花ひらくとき</p><p class="body teaser" id="rTeaser"></p></div>
+  <p class="bridge">あなたの星の物語は、<br>ここからが本番です。</p>
 
   <div class="lock">
-    <p class="rail-label">NEXT STATION</p>
+    <p class="rail-label">TO BE CONTINUED</p>
     <h3>次の駅は、<br>あなたの星の完全版 ✦</h3>
-    <ul><li>魅力をもっと輝かせる磨き方</li><li>あなたの星に合う働き方</li><li>夢をカタチにする、次の一歩</li></ul>
-    <a class="btn" href="https://lin.ee/wBcp4M9" target="_blank" rel="noopener">公式LINEで受け取る（無料）</a>
+    <p class="free">完全版を、今なら <b>無料</b> でお届けします</p>
+    <ul>
+      <li>あなたの星の物語（完全版）</li>
+      <li>メインとサブの組み合わせで読む、あなただけの輝き方</li>
+      <li>魅力を磨く、3つのワーク</li>
+      <li>才能が伸びる働き方と、お金とのつきあい方</li>
+      <li>輝きがくもったときの、取り戻し方</li>
+      <li>響きあう星・すれちがいやすい星</li>
+      <li>夢をカタチにする、最初の一歩</li>
+    </ul>
+    <p class="howto">下のボタンを押すと、LINEに<br><b id="rKwLine"></b> と入った状態で開きます。<br>そのまま送信してください。</p>
+    <a class="btn" id="lineBtn" href="https://lin.ee/wBcp4M9" target="_blank" rel="noopener">LINEで完全版を受け取る</a>
   </div>
 
   <div id="shareBox">
@@ -158,27 +184,27 @@ h1{font-size:34px}.hero .name{font-size:30px}.rh{font-size:19px}.qtext{font-size
 // 5つの星（並びは輪の順番：となり同士が近いタイプ、向かい合うタイプは正反対）
 const ORDER = ["charisma","happy","angel","leader","meister"];
 const T = {
- charisma:{catch:"自分の世界観で魅了する",name:"カリスマの星",color:["#F6D98B","#F29BB0"],emoji:"👑",
+ charisma:{kw:["美意識", "世界観", "存在感"],aru:"好きなものの話になると、気づけば誰よりも熱く語っている。\n「なんでもいいよ」と言われると、かえって困ってしまう。\n人の決めたルールより、自分が美しいと思うやり方を選びたくなる。\n目立とうとしていないのに、なぜか人の目にとまる。",teaser:"でも実は、カリスマの星がもっとも遠くまで光を届けるのは、ひとりで輝こうとするのをやめたときです。あなたの世界観を、誰と、どんなふうに分けあえばいいのか。その答えは…",catch:"自分の世界観で魅了する",name:"カリスマの星",color:["#F6D98B","#F29BB0"],emoji:"👑",
   essence:"あなたの中には、あなただけが知っている景色があります。\n美しいと思うもの、ゆずれないもの、こうありたいと願う姿。\nそれを誰に頼まれるでもなく形にしようとするとき、あなたは強く光ります。\n人はその光を見上げて、理由もわからないまま惹かれていく。\n特別であることを、どうか恥ずかしがらないで。\nそれは、あなたが生まれ持った役目です。",
   shine:"自分の感性を、ためらわずに差し出せたとき。\n「あなたでなければ」と、名前で呼ばれたとき。\n目立つことへの遠慮をひとつ手放すたびに、あなたの星は少しずつ明るさを増していきます。",
   cloud:"誰かの評価を、心の物差しにしはじめたとき。\n嫌われないように控えめにふるまったり、納得していない意見にうなずいたりするうちに、あなたの色は少しずつ薄れていきます。\nあなたの光は、拍手の多さでは測れないものです。",
   partner:"細かな指示をくれる人より、あなたの描く景色を信じて、まっすぐ認めてくれる人。\nそして、思い描いたものを地上へ下ろしてくれる「エンジェルの星」や「リーダーシップの星」の人。\nそういう人がそばにいると、あなたが見ている景色は、ちゃんと現実になっていきます。"},
- happy:{catch:"ワクワクを生み出す",name:"ハッピーメイカーの星",color:["#FFE27A","#FFA96B"],emoji:"🎈",
+ happy:{kw:["遊び心", "ひらめき", "自由"],aru:"予定を決めていても、その日の気分で変えたくなる。\nおもしろいことを思いつくと、つい誰かに話したくなる。\n責任の重い役割を任されると、急に心が重くなる。\n誰かが怒っている空気が、ほかの人よりずっとこたえる。",teaser:"でも実は、ハッピーメイカーの星が本当の輝きを放つのは、「楽しい」に、ある小さな仕組みを添えたときです。ひらめきを、消えていく花火で終わらせないために必要なものは…",catch:"ワクワクを生み出す",name:"ハッピーメイカーの星",color:["#FFE27A","#FFA96B"],emoji:"🎈",
   essence:"あなたの中では、まだ誰も見たことのない「おもしろい」が、いつも生まれかけています。\n気分のままに歩いて、心が動いたほうへ寄り道をする。\nそうして拾い集めたものから、あなたは新しい何かをつくり出します。\nあなたが笑うと、その場の空気がふっとほどける。\n自由であることは、気まぐれではありません。\nそれが、あなたの光り方です。",
   shine:"誰の正解にも合わせず、自分の感覚で表現できたとき。\n旅先の景色や、ふと耳にした音楽に、心がふるえたとき。\n「それ、おもしろいね」と誰かが笑ったとき、あなたの星は楽しそうにまたたきます。",
   cloud:"疲れがたまっているとき。予定やルールで、毎日がすき間なく埋まってしまったとき。\n感性は、余白のないところでは息ができません。\nよく眠ること、おいしいものを食べること、ひとりでぼんやりする時間。\nそれはぜいたくではなく、あなたの光を守るための大切な習慣です。",
   partner:"正しさを押しつけず、あなたの感性をおもしろがってくれる人。\nそして、ひらめきを最後まで形にしてくれる「エンジェルの星」や「リーダーシップの星」の人。\nそういう人と並んで歩くと、あなたの「おもしろい」は、ちゃんと世界に届いていきます。"},
- angel:{catch:"大切な人を輝かせる",name:"エンジェルの星",color:["#D9C2FF","#F7B6D2"],emoji:"🪽",
+ angel:{kw:["信頼", "心くばり", "ご縁"],aru:"相手の表情が少し曇っただけで、何かあったのかなと気になる。\n自分の意見より、その場の空気を大事にしてしまう。\n広く浅いつきあいより、数人と深くつながっていたい。\n人と人をつないでうまくいくと、自分のことのようにうれしい。",teaser:"でも実は、エンジェルの星が本来の光を取り戻すのは、「誰かのため」の中に、自分の願いをひとつ置いたときです。あなたが本当に大切にしたい人は誰なのか。その見つけ方は…",catch:"大切な人を輝かせる",name:"エンジェルの星",color:["#D9C2FF","#F7B6D2"],emoji:"🪽",
   essence:"あなたは、誰かと心が通いあったとき、美しく輝く人。\n相手が言葉にしなかった気持ちに気づき、そっと手を差し出すことができます。\n自分が舞台の真ん中に立つより、大切な人を照らす側にまわるほうが、あなたは自然でいられる。\nそのやさしさに引き寄せられるように、あなたのまわりには、いいご縁が静かに集まっていきます。",
   shine:"大切な人から「あなたがいてくれてよかった」と言われたとき。\n好きな人と好きな人をつないで、ふたりが笑いあったとき。\n信頼できる人たちと心地よい場所にいるとき、あなたの星はあたたかく灯ります。",
   cloud:"誰にでも同じように優しくしなければと、自分をすり減らしてしまったとき。\nひとりで何かを極めようとしたり、前に出なければと無理をしたりすると、あなたの光は届きにくくなります。\nすべての人に好かれなくていい。\n心から大切に思える人に、あなたの時間を使ってください。",
   partner:"あなたが心から好きだと思えて、あなたを深く信頼してくれる人。\nそして、進む方向を示してくれる「カリスマの星」や「ハッピーメイカーの星」の人。\nその人の夢を支えるとき、あなたの力は、誰よりも大きなものになります。"},
- leader:{catch:"みんなの夢をカタチにする",name:"リーダーシップの星",color:["#9EE6C7","#7FC8F8"],emoji:"🏆",
+ leader:{kw:["志", "実行力", "期待に応える"],aru:"目標があると燃えるのに、ないと急に力が抜ける。\n頼まれていないのに、気づけばまとめ役になっている。\n正しいと思ったことは、相手にまっすぐ伝えてしまう。\n尊敬する人に認められた日は、それだけで一週間がんばれる。",teaser:"でも実は、リーダーシップの星がもっとも大きな夢をカタチにするのは、「期待に応える」の先に、自分自身の志を見つけたときです。その志の見つけ方は…",catch:"みんなの夢をカタチにする",name:"リーダーシップの星",color:["#9EE6C7","#7FC8F8"],emoji:"🏆",
   essence:"あなたは、誰かの「こうなったらいいのに」を、本当にしてしまう人。\nいま何が求められているのかを感じとり、人を動かし、大きなことをやりとげる力があります。\nすでにある良いものを受け取って、さらに良くしていくのも、あなたの得意なこと。\n志が大きいほど、あなたの炎は高く燃えあがります。",
   shine:"仲間とひとつの目標にたどり着き、同じ景色を見られたとき。\n尊敬する人から、まっすぐに認められたとき。\n積み重ねてきたことが目に見える形で報われる場所で、あなたの星は力強く光ります。",
   cloud:"目指す姿や、尊敬できる人を見失ったとき。\n「誰もやっていないことをしなければ」と、ゼロから生み出すことにこだわりすぎると、あなたは少し苦しくなります。\nお手本を見つけて、それを越えていくこと。\nそれが、あなたらしい進み方です。",
   partner:"自分の信じる正しさを持ち、確かな実績を積み重ねてきた人や場所。\nそして、新しい種を生み出す「カリスマの星」や「ハッピーメイカーの星」の人。\nその種を大きく育てて世の中へ届けるとき、あなたは本来の力を発揮します。"},
- meister:{catch:"好きを極めて道をひらく",name:"マイスターの星",color:["#8FD3FF","#B6A8FF"],emoji:"📘",
+ meister:{kw:["探究心", "積み重ね", "誠実"],aru:"気になったことは、納得するまで調べないと落ち着かない。\n人に会うのは嫌いではないけれど、ひとりの時間がないと息が詰まる。\n思いついても、すぐには動かない。まず考えて、準備をしたい。\n心の奥まで入ってこられると、少し身がまえてしまう。",teaser:"でも実は、マイスターの星の光が遠くまで届きはじめるのは、深めたものを「まだ早い」と思うタイミングで外に出したときです。あなたの知識が、誰かの道しるべに変わる方法は…",catch:"好きを極めて道をひらく",name:"マイスターの星",color:["#8FD3FF","#B6A8FF"],emoji:"📘",
   essence:"あなたは、ひとつのことを深く、深く掘り下げていける人。\n目指す場所を決めたら、そこから逆にたどって、一歩ずつ確かに積み上げていきます。\n集めた知識を自分の言葉で整理して伝えられるのも、あなたの強み。\nあなたの説明を聞いた人は、霧が晴れたような顔をします。",
   shine:"昨日できなかったことが、今日できるようになったとき。\n自分で決めた目標に、自分のやり方でたどり着いたとき。\n誰にもじゃまされずに没頭している時間に、あなたの星は澄んだ光を放ちます。",
   cloud:"まわりに合わせようとして、広く浅く手を広げてしまったとき。\n準備をとばして「とりあえず動こう」と急かされるのも、あなたには合いません。\n納得できるまで考えることは、遅さではなく、あなたの誠実さです。",
@@ -295,6 +321,11 @@ function showType(k, browse, sub, mainPct, subPct){
   $("rCatch").textContent = t.catch; $("rName").textContent = t.name; $("rDest").textContent = t.name + "ゆき";
   $("rEssence").textContent = t.essence; $("rShine").textContent = t.shine;
   $("rCloud").textContent = t.cloud; $("rPartner").textContent = t.partner;
+  $("rTags").innerHTML = t.kw.map(w => "<span>" + w + "</span>").join("");
+  $("rAru").innerHTML = t.aru.split("\n").map(a => "<li>" + a + "</li>").join("");
+  $("rTeaser").textContent = t.teaser;
+  $("rKwLine").textContent = t.name;
+  $("lineBtn").href = "https://line.me/R/oaMessage/@067fhind/?" + encodeURIComponent(t.name);
   $("rSub").classList.toggle("hide", browse || !sub);
   $("rPct").classList.toggle("hide", browse || !mainPct); if (mainPct) $("rPct").textContent = "あなたの中の " + mainPct;
   if (!browse && sub) $("rSub").innerHTML = "サブタイプ" + (subPct ? "<span class=\"spct\">" + subPct + "</span>" : "") + "：<b>" + T[sub].catch + " " + T[sub].name + "</b><br>あなたの光には、この星の色もすこし溶けこんでいます。";
